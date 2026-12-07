@@ -7,7 +7,12 @@ plugins {
 
 android {
     namespace = "io.carerouteautomation.app.core.ui"
-    compileSdk = 37
+    // Android 17 QPR2 (API 37.2): required by the current Compose libraries.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         minSdk = 24

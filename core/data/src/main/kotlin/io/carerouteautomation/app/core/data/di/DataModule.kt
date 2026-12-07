@@ -25,9 +25,8 @@ abstract class DataModule {
     companion object {
         @Provides
         @Singleton
-        fun providePreferencesDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
-            PreferenceDataStoreFactory.create(
-                produceFile = { context.preferencesDataStoreFile("user_preferences") },
-            )
+        fun providePreferencesDataStore(@ApplicationContext context: Context): DataStore<Preferences> = PreferenceDataStoreFactory.create(
+            produceFile = { context.preferencesDataStoreFile("user_preferences") },
+        )
     }
 }

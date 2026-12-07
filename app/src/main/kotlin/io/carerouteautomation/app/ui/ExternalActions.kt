@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.core.net.toUri
 
 /** Opens other apps (WhatsApp, dialer, email). Never crashes if the app is missing. */
 object ExternalActions {
@@ -13,7 +14,7 @@ object ExternalActions {
     private const val DEFAULT_WHATSAPP_TEXT = "Hi CareRoute, I'd like to book a Free Automation Audit."
 
     fun openWhatsApp(context: Context, message: String = DEFAULT_WHATSAPP_TEXT) {
-        val uri = Uri.parse("https://wa.me/$WHATSAPP_NUMBER?text=${Uri.encode(message)}")
+        val uri = "https://wa.me/$WHATSAPP_NUMBER?text=${Uri.encode(message)}".toUri()
         openUri(context, uri)
     }
 

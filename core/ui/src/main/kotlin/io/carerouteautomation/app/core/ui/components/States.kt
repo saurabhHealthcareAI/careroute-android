@@ -51,11 +51,7 @@ import io.carerouteautomation.app.core.ui.theme.Spacing
  * with reduced motion it is a static block.
  */
 @Composable
-fun SkeletonBox(
-    modifier: Modifier = Modifier,
-    height: Dp = 16.dp,
-    shape: Shape = MaterialTheme.shapes.small,
-) {
+fun SkeletonBox(modifier: Modifier = Modifier, height: Dp = 16.dp, shape: Shape = MaterialTheme.shapes.small) {
     val brand = CareRoute.brand
     val motion = CareRoute.motion
     val brush = if (motion.reduced) {
@@ -159,11 +155,7 @@ fun ErrorState(
  * Icon + text (not colour alone); announced politely by TalkBack when it appears.
  */
 @Composable
-fun OfflineBanner(
-    modifier: Modifier = Modifier,
-    text: String = stringResource(R.string.core_ui_offline),
-    onRetry: (() -> Unit)? = null,
-) {
+fun OfflineBanner(modifier: Modifier = Modifier, text: String = stringResource(R.string.core_ui_offline), onRetry: (() -> Unit)? = null) {
     val brand = CareRoute.brand
     Surface(
         modifier = modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },

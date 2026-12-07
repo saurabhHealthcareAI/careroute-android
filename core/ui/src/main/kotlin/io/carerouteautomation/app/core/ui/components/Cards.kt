@@ -70,13 +70,7 @@ fun SectionHeader(
 
 /** Tile for one of the 8 services. Whole tile is one tap target and one TalkBack item. */
 @Composable
-fun ServiceTile(
-    title: String,
-    summary: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun ServiceTile(title: String, summary: String, icon: ImageVector, onClick: () -> Unit, modifier: Modifier = Modifier) {
     OutlinedCard(
         onClick = onClick,
         modifier = modifier
@@ -130,12 +124,7 @@ enum class NoticeTone { Info, Warning }
  * Uses an icon AND a text label, never colour alone.
  */
 @Composable
-fun NoticeCard(
-    text: String,
-    modifier: Modifier = Modifier,
-    tone: NoticeTone = NoticeTone.Info,
-    title: String? = null,
-) {
+fun NoticeCard(text: String, modifier: Modifier = Modifier, tone: NoticeTone = NoticeTone.Info, title: String? = null) {
     val brand = CareRoute.brand
     val (container, content, icon) = when (tone) {
         NoticeTone.Info -> Triple(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant, Icons.Outlined.Info)
@@ -180,13 +169,7 @@ fun StatusChip(label: String, icon: ImageVector, modifier: Modifier = Modifier, 
 
 /** One step of "How it works" (Discover → Map the Route → Automate → Optimize). */
 @Composable
-fun StepItem(
-    number: Int,
-    title: String,
-    body: String,
-    isLast: Boolean,
-    modifier: Modifier = Modifier,
-) {
+fun StepItem(number: Int, title: String, body: String, isLast: Boolean, modifier: Modifier = Modifier) {
     Row(modifier.semantics(mergeDescendants = true) {}) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
@@ -215,13 +198,7 @@ fun StepItem(
 
 /** Navy hero block used at the top of Home, the quiz result and the booking success screen. */
 @Composable
-fun HeroCard(
-    eyebrow: String,
-    headline: String,
-    body: String,
-    modifier: Modifier = Modifier,
-    action: @Composable (() -> Unit)? = null,
-) {
+fun HeroCard(eyebrow: String, headline: String, body: String, modifier: Modifier = Modifier, action: @Composable (() -> Unit)? = null) {
     val brand = CareRoute.brand
     Card(
         modifier = modifier.fillMaxWidth(),

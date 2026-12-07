@@ -2,7 +2,5 @@
 <resources>
     <color name="brand_navy">#0B1F3A</color>
     <color name="brand_navy_dark">#06111F</color>
-    <color name="brand_teal_bright">#4FE3D4</color>
-    <color name="brand_teal_light">#7FE9DE</color>
     <color name="background_light">#F8FAFC</color>
 </resources>

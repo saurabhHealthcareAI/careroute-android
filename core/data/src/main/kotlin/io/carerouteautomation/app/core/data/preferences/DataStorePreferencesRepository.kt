@@ -9,22 +9,20 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import io.carerouteautomation.app.core.domain.model.ThemePreference
 import io.carerouteautomation.app.core.domain.model.UserPreferences
 import io.carerouteautomation.app.core.domain.repository.PreferencesRepository
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Stores user choices in Jetpack DataStore. Nothing here is sensitive
  * (no contact details), so plain DataStore is the right tool.
  */
 @Singleton
-class DataStorePreferencesRepository @Inject constructor(
-    private val dataStore: DataStore<Preferences>,
-) : PreferencesRepository {
+class DataStorePreferencesRepository @Inject constructor(private val dataStore: DataStore<Preferences>) : PreferencesRepository {
 
     override val preferences: Flow<UserPreferences> = dataStore.data
         // A corrupt or unreadable file must never crash the app: fall back to defaults.

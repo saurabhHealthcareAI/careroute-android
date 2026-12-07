@@ -15,6 +15,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.carerouteautomation.app.core.ui.components.HeroCard
 import io.carerouteautomation.app.core.ui.components.NoticeCard
@@ -60,7 +61,11 @@ class ComponentScreenshotTest {
                 CareRouteTheme(themeMode = mode, reduceMotionOverride = true) { Sample() }
             }
         }
-        compose.onRoot().captureRoboImage("src/test/screenshots/$name.png")
+        compose.onRoot().captureRoboImage(
+            filePath = "src/test/screenshots/$name.png",
+            // Up to 1% of pixels may differ: covers tiny font anti-aliasing differences between Windows and Linux CI.
+            roborazziOptions = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f)),
+        )
     }
 
     @Composable

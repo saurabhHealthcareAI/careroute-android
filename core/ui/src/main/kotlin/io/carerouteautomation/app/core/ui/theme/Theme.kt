@@ -20,11 +20,7 @@ enum class ThemeMode { System, Light, Dark }
  * @param reduceMotionOverride null = follow the system "Remove animations" setting.
  */
 @Composable
-fun CareRouteTheme(
-    themeMode: ThemeMode = ThemeMode.System,
-    reduceMotionOverride: Boolean? = null,
-    content: @Composable () -> Unit,
-) {
+fun CareRouteTheme(themeMode: ThemeMode = ThemeMode.System, reduceMotionOverride: Boolean? = null, content: @Composable () -> Unit) {
     val dark = when (themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
@@ -58,7 +54,9 @@ private fun systemAnimationsDisabled(): Boolean {
 /** Short accessors: CareRoute.brand.heroBackground, CareRoute.motion.duration(...) */
 object CareRoute {
     val brand: BrandColors
-        @Composable @ReadOnlyComposable get() = LocalBrandColors.current
+        @Composable @ReadOnlyComposable
+        get() = LocalBrandColors.current
     val motion: Motion
-        @Composable @ReadOnlyComposable get() = LocalMotion.current
+        @Composable @ReadOnlyComposable
+        get() = LocalMotion.current
 }

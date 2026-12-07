@@ -72,7 +72,10 @@ fun HomeScreen(onBookAudit: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun InProgressScreen(onWhatsApp: () -> Unit, modifier: Modifier = Modifier) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
+            contentAlignment = Alignment.Center,
+        ) {
             EmptyState(
                 title = stringResource(R.string.in_progress_title),
                 message = stringResource(R.string.in_progress_body),

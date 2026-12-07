@@ -9,7 +9,10 @@ java {
 }
 
 kotlin {
-    jvmToolchain(17)
+    // Target Java 17 bytecode with whatever JDK runs Gradle (no separate toolchain download needed).
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 dependencies {

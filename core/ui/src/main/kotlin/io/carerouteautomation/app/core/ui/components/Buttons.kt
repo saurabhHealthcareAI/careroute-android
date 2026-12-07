@@ -24,10 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.carerouteautomation.app.core.ui.R
@@ -81,12 +81,7 @@ fun SecondaryButton(
 
 /** Low-emphasis action (e.g. "Skip", "See all"). Still a full 48 dp target. */
 @Composable
-fun TertiaryButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-) {
+fun TertiaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     TextButton(
         onClick = onClick,
         enabled = enabled,
@@ -98,13 +93,7 @@ fun TertiaryButton(
 
 /** Brand-coloured button for "Message us on WhatsApp". Icon is passed in from the drawable set. */
 @Composable
-fun WhatsAppButton(
-    text: String,
-    onClick: () -> Unit,
-    icon: @Composable () -> Unit,
-    containerColor: Color,
-    modifier: Modifier = Modifier,
-) {
+fun WhatsAppButton(text: String, onClick: () -> Unit, icon: @Composable () -> Unit, containerColor: Color, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier.heightIn(min = 56.dp),

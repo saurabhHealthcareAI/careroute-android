@@ -31,12 +31,7 @@ import kotlinx.serialization.Serializable
  * The five top-level destinations (bottom bar on phones, rail on tablets/foldables).
  * Icons are temporary Material core icons; Material Symbols drawables replace them with the feature screens.
  */
-enum class TopLevelDestination(
-    val route: Any,
-    @StringRes val label: Int,
-    val selectedIcon: ImageVector,
-    val unselectedIcon: ImageVector,
-) {
+enum class TopLevelDestination(val route: Any, @StringRes val label: Int, val selectedIcon: ImageVector, val unselectedIcon: ImageVector) {
     Home(HomeRoute, R.string.nav_home, Icons.Filled.Home, Icons.Outlined.Home),
     Services(ServicesRoute, R.string.nav_services, Icons.AutoMirrored.Filled.List, Icons.AutoMirrored.Outlined.List),
     Roi(RoiRoute, R.string.nav_roi, Icons.Filled.Info, Icons.Outlined.Info),
