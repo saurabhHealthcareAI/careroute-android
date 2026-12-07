@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareRoute app — key screen mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#0A7A70;--onPrimary:#fff;--pc:#E8FAF7;--navy:#0B1F3A;--teal:#0FB5A6;--bg:#F8FAFC;--surface:#fff;
+    --sv:#E8FAF7;--on:#0B1F3A;--onv:#334155;--outline:#64748B;--ov:#CBD5E1;--hero:#0B1F3A;--onHero:#fff;--heroMuted:#AFC3D6;
+    --heroAccent:#4FE3D4;--warnC:#FFE8C7;--onWarn:#4A2C00;--before:#8FA1B6;--after:#0FB5A6;--wa:#107A42;
+  }
+  .dark{
+    --primary:#4FE3D4;--onPrimary:#06111F;--pc:#0F4A47;--bg:#06111F;--surface:#0C1B30;--sv:#0D2437;--on:#F2FBFA;--onv:#AFC3D6;
+    --outline:#8FA1B6;--ov:#1A3556;--hero:#0C1B30;--onHero:#F2FBFA;--warnC:#4A2C00;--onWarn:#FFE8C7;--after:#4FE3D4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#dfe6ec;color:#0B1F3A;padding:32px 16px}
+  h1.page{font-family:'Plus Jakarta Sans';font-size:26px;text-align:center;margin-bottom:6px}
+  p.page{text-align:center;color:#334155;margin-bottom:28px;font-size:14px}
+  .row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+  .label{text-align:center;font-weight:600;font-size:13px;margin-top:10px;color:#334155}
+  .phone{width:360px;height:760px;border-radius:36px;border:10px solid #0b0f14;background:var(--bg);color:var(--on);
+    overflow:hidden;position:relative;box-shadow:0 20px 40px rgba(11,31,58,.25);display:flex;flex-direction:column}
+  .status{height:28px;font-size:12px;display:flex;justify-content:space-between;padding:6px 18px;color:var(--onv)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
+  .brand{font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px}
+  .brand b{color:var(--primary)}
+  .scroll{flex:1;overflow:hidden;padding:0 16px}
+  .hero{background:var(--hero);color:var(--onHero);border-radius:28px;padding:22px}
+  .eyebrow{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--heroAccent);font-weight:600}
+  .hero h2{font-family:'Plus Jakarta Sans';font-weight:800;font-size:28px;line-height:1.2;margin:8px 0 10px}
+  .hero p{color:var(--heroMuted);font-size:14px;line-height:1.5}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:16px;background:var(--primary);
+    color:var(--onPrimary);font-weight:600;font-size:15px;margin-top:16px;border:0;width:100%}
+  .hero .btn{background:#4FE3D4;color:#06111F}
+  .btn.out{background:transparent;border:1px solid var(--outline);color:var(--primary);height:48px}
+  .btn.wa{background:var(--wa);color:#fff}
+  .sec{font-family:'Plus Jakarta Sans';font-weight:700;font-size:19px;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:center}
+  .sec a{font-family:Inter;font-size:14px;font-weight:600;color:var(--primary);text-decoration:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tile{background:var(--surface);border:1px solid var(--ov);border-radius:16px;padding:14px}
+  .badge{width:36px;height:36px;border-radius:50%;background:var(--pc);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:18px}
+  .tile h3{font-size:14px;font-weight:600;margin:10px 0 4px;line-height:1.3}
+  .tile p{font-size:12px;color:var(--onv);line-height:1.4}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--surface);border:1px solid var(--ov);border-radius:16px;padding:14px;margin-top:16px;font-size:12.5px;line-height:1.5}
+  .ba h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .ba .b h4{color:var(--onv)} .ba .a h4{color:var(--primary)}
+  .ba ul{list-style:none} .ba li{margin-bottom:4px;color:var(--onv)} .ba .a li{color:var(--on)}
+  .ba .b li::before{content:"✕ ";color:var(--onv)} .ba .a li::before{content:"✓ ";color:var(--primary);font-weight:700}
+  .fab{position:absolute;right:16px;bottom:88px;background:var(--primary);color:var(--onPrimary);border-radius:16px;padding:16px 18px;
+    font-weight:600;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .nav{height:72px;background:var(--surface);border-top:1px solid var(--ov);display:flex;justify-content:space-around;align-items:center;font-size:11.5px;color:var(--onv)}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .nav .ic{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .nav .on .ic{background:var(--pc);color:var(--primary)} .nav .on{color:var(--on);font-weight:600}
+  .card{background:var(--surface);border:1px solid var(--ov);border-radius:16px;padding:14px;margin-bottom:12px}
+  .field{border:1px solid var(--outline);border-radius:12px;padding:8px 12px;margin-bottom:10px;background:var(--surface)}
+  .field small{display:block;font-size:11px;color:var(--onv)} .field span{font-size:15px}
+  .field.err{border:2px solid #B3261E} .errtxt{color:#B3261E;font-size:12px;margin:-6px 0 10px 4px}
+  .seg{display:flex;border:1px solid var(--outline);border-radius:12px;overflow:hidden;margin-bottom:10px}
+  .seg div{flex:1;text-align:center;padding:10px 0;font-size:13px;font-weight:600;color:var(--onv)}
+  .seg .s{background:var(--pc);color:var(--on)}
+  .res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .res div{background:var(--sv);border-radius:12px;padding:10px;text-align:center}
+  .res b{display:block;font-family:'Plus Jakarta Sans';font-size:20px;color:var(--on)} .res small{font-size:11px;color:var(--onv)}
+  .chart{display:flex;gap:18px;align-items:flex-end;height:110px;padding:6px 10px 0;border-bottom:1px solid var(--ov)}
+  .bar{width:46px;border-radius:8px 8px 0 0;position:relative}
+  .bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-weight:600}
+  .legend{display:flex;gap:18px;font-size:11px;color:var(--onv);padding:6px 10px}
+  .notice{display:flex;gap:8px;background:var(--sv);color:var(--onv);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-bottom:12px}
+  .notice.w{background:var(--warnC);color:var(--onWarn)}
+  .title{font-family:'Plus Jakarta Sans';font-weight:700;font-size:22px;margin:4px 0 6px}
+  .sub{font-size:13.5px;color:var(--onv);line-height:1.45;margin-bottom:12px}
+</style>
+</head>
+<body>
+<h1 class="page">CareRoute app — key screens</h1>
+<p class="page">Static mockups of the design system (Deliverable 2). Real screens are built in Compose; these show colours, type, spacing and layout.</p>
+<div class="row">
+
+<!-- HOME LIGHT -->
+<div><div class="phone">
+  <div class="status"><span>9:41</span><span>▲ ● ▮</span></div>
+  <div class="topbar"><div class="brand">Care<b>Route</b></div><span style="font-size:18px;color:var(--onv)">⋮</span></div>
+  <div class="scroll">
+    <div class="hero">
+      <div class="eyebrow">Automate the admin. Elevate the care.</div>
+      <h2>Less paperwork. More patient care.</h2>
+      <p>AI and workflow automation for clinics, hospitals, labs, pharmacies and billing teams.</p>
+      <button class="btn">📅 Book Free Automation Audit</button>
+    </div>
+    <div class="ba">
+      <div class="b"><h4>Before</h4><ul><li>Phone tag for bookings</li><li>Paper intake forms</li><li>Manual reminders</li></ul></div>
+      <div class="a"><h4>After</h4><ul><li>Online booking</li><li>Digital intake</li><li>WhatsApp reminders</li></ul></div>
+    </div>
+    <div class="sec">What we automate <a>See all</a></div>
+    <div class="grid">
+      <div class="tile"><div class="badge">🔍</div><h3>Free Automation Audit</h3><p>Find the 2–3 best tasks to automate first.</p></div>
+      <div class="tile"><div class="badge">💬</div><h3>Booking & WhatsApp Reminders</h3><p>Fewer no-shows, waitlist offers.</p></div>
+    </div>
+  </div>
+  <div class="fab">📅 Book Free Audit</div>
+  <div class="nav"><div class="on"><span class="ic">⌂</span>Home</div><div><span class="ic">▦</span>Services</div><div><span class="ic">₹</span>ROI</div><div><span class="ic">💬</span>Ask</div><div><span class="ic">≡</span>More</div></div>
+</div><div class="label">Home · light</div></div>
+
+<!-- HOME DARK -->
+<div><div class="phone dark">
+  <div class="status"><span>9:41</span><span>▲ ● ▮</span></div>
+  <div class="topbar"><div class="brand">Care<b>Route</b></div><span style="font-size:18px;color:var(--onv)">⋮</span></div>
+  <div class="scroll">
+    <div class="hero">
+      <div class="eyebrow">Automate the admin. Elevate the care.</div>
+      <h2>Less paperwork. More patient care.</h2>
+      <p>AI and workflow automation for clinics, hospitals, labs, pharmacies and billing teams.</p>
+      <button class="btn">📅 Book Free Automation Audit</button>
+    </div>
+    <div class="sec">How it works</div>
+    <div class="card" style="font-size:13px;line-height:1.5">
+      <b style="color:var(--primary)">1</b> &nbsp;<b>Discover</b> — free audit call<br>
+      <b style="color:var(--primary)">2</b> &nbsp;<b>Map the Route</b> — current vs automated flow<br>
+      <b style="color:var(--primary)">3</b> &nbsp;<b>Automate</b> — build, connect, test, train<br>
+      <b style="color:var(--primary)">4</b> &nbsp;<b>Optimize</b> — monitor and add workflows<br>
+      <span style="color:var(--onv);font-size:12px">First workflow typically live in 2–4 weeks (not guaranteed).</span>
+    </div>
+    <div class="card"><div class="eyebrow" style="color:var(--primary)">Founding clients</div>
+      <div style="font-size:14px;margin:6px 0 0;line-height:1.45">We're taking on our first founding clients. Book a free audit to be one of them.</div></div>
+  </div>
+  <div class="fab">📅 Book Free Audit</div>
+  <div class="nav"><div class="on"><span class="ic">⌂</span>Home</div><div><span class="ic">▦</span>Services</div><div><span class="ic">₹</span>ROI</div><div><span class="ic">💬</span>Ask</div><div><span class="ic">≡</span>More</div></div>
+</div><div class="label">Home · dark (scrolled)</div></div>
+
+<!-- ROI -->
+<div><div class="phone">
+  <div class="status"><span>9:41</span><span>▲ ● ▮</span></div>
+  <div class="topbar"><div class="brand" style="font-size:20px">ROI calculator</div></div>
+  <div class="scroll">
+    <div class="seg"><div class="s">₹ INR</div><div>$ USD</div><div>AED</div><div>£ GBP</div></div>
+    <div class="grid">
+      <div class="field"><small>Patients per day</small><span>60</span></div>
+      <div class="field"><small>Staff count</small><span>5</span></div>
+      <div class="field"><small>No-show rate %</small><span>15</span></div>
+      <div class="field"><small>Cost per staff hour</small><span>₹200</span></div>
+    </div>
+    <div class="res"><div><b>~88</b><small>hours saved / month</small></div><div><b>~₹17.6k</b><small>saved / month</small></div><div><b>~59</b><small>no-shows prevented / month</small></div></div>
+    <div class="card" style="margin-top:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:22px">Admin hours per month</div>
+      <div class="chart"><div class="bar" style="height:90px;background:var(--before)"><span>…</span></div><div class="bar" style="height:58px;background:var(--after)"><span>…</span></div></div>
+      <div class="legend"><span>▦ Before</span><span>■ After</span></div>
+    </div>
+    <div class="notice"><span>ⓘ</span><div><b>Planning estimates.</b> Based on 4 min saved per patient, admin time capped at 40%, 30% of no-shows prevented. Tap for details.</div></div>
+  </div>
+  <div class="nav"><div><span class="ic">⌂</span>Home</div><div><span class="ic">▦</span>Services</div><div class="on"><span class="ic">₹</span>ROI</div><div><span class="ic">💬</span>Ask</div><div><span class="ic">≡</span>More</div></div>
+</div><div class="label">ROI · light (example numbers are illustrative only)</div></div>
+
+<!-- BOOKING -->
+<div><div class="phone">
+  <div class="status"><span>9:41</span><span>▲ ● ▮</span></div>
+  <div class="topbar"><span style="font-size:20px">←</span><span></span></div>
+  <div class="scroll">
+    <div class="title">Book your Free Automation Audit</div>
+    <div class="sub">Tell us a little about your organisation. We'll find the 2–3 tasks worth automating first.</div>
+    <div class="notice w"><span>⚠</span><div>Please don't share patient information here.</div></div>
+    <div class="field"><small>Full name *</small><span>Dr. A. Sharma</span></div>
+    <div class="field"><small>Organisation *</small><span>Sharma Dental Clinic</span></div>
+    <div class="field"><small>Business type *</small><span>Dental &amp; Specialty ▾</span></div>
+    <div class="field err"><small>Email *</small><span>asharma@</span></div>
+    <div class="errtxt">⚠ Enter a full email address, like name@clinic.com</div>
+    <div class="field"><small>Phone *</small><span>🇮🇳 +91 &nbsp;98765 43210</span></div>
+    <button class="btn">Send request</button>
+  </div>
+</div><div class="label">Book Free Audit · with inline error</div></div>
+
+</div>
+</body>
+</html>
