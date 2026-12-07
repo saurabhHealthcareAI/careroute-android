@@ -41,6 +41,7 @@ import io.carerouteautomation.app.core.ui.theme.Spacing
 import io.carerouteautomation.app.data.BookingApi
 import io.carerouteautomation.app.data.BookingResult
 import io.carerouteautomation.app.ui.common.Body
+import io.carerouteautomation.app.ui.common.FounderPromise
 import io.carerouteautomation.app.ui.common.Page
 import kotlinx.coroutines.launch
 
@@ -98,6 +99,7 @@ fun BookingScreen(prefillType: String, prefillMessage: String, onBack: () -> Uni
             item {
                 PrimaryButtonFullWidth("Continue on WhatsApp", onClick = { ExternalActions.openWhatsApp(context, whatsappText) })
             }
+            item { FounderPromise("Reads every request personally.") }
             item { Text("What happens next", style = MaterialTheme.typography.titleLarge) }
             item {
                 Column {
@@ -125,6 +127,7 @@ fun BookingScreen(prefillType: String, prefillMessage: String, onBack: () -> Uni
                     body = "Once you press Send in WhatsApp or email, we'll get back to you soon.",
                 )
             }
+            item { FounderPromise("Reads every request personally.") }
             item { Text("What happens next", style = MaterialTheme.typography.titleLarge) }
             item {
                 Column {

@@ -42,12 +42,14 @@ import androidx.core.net.toUri
 import io.carerouteautomation.app.BuildConfig
 import io.carerouteautomation.app.core.domain.content.CareRouteContent
 import io.carerouteautomation.app.core.ui.components.EmptyState
+import io.carerouteautomation.app.core.ui.components.HeroCard
 import io.carerouteautomation.app.core.ui.components.NoticeCard
 import io.carerouteautomation.app.core.ui.components.PrimaryButtonFullWidth
 import io.carerouteautomation.app.core.ui.components.SectionHeader
 import io.carerouteautomation.app.core.ui.theme.Spacing
 import io.carerouteautomation.app.ui.common.Body
 import io.carerouteautomation.app.ui.common.Bullets
+import io.carerouteautomation.app.ui.common.FounderPortrait
 import io.carerouteautomation.app.ui.common.Heading
 import io.carerouteautomation.app.ui.common.NavRow
 import io.carerouteautomation.app.ui.common.Page
@@ -59,7 +61,7 @@ fun MoreScreen(onFaq: () -> Unit, onSecurity: () -> Unit, onAbout: () -> Unit, o
         item { SectionHeader("Learn") }
         item { NavRow("FAQ", "Questions clinic owners ask us", Icons.Filled.Search, onFaq) }
         item { NavRow("Security & data approach", "HIPAA-aware and GDPR-aware, in plain words", Icons.Filled.Lock, onSecurity) }
-        item { NavRow("About CareRoute & founder", null, Icons.Filled.Person, onAbout) }
+        item { NavRow("About CareRoute & founder", "Who we are, and a note from Saurabh", Icons.Filled.Person, onAbout) }
         item {
             NavRow("Website", "carerouteautomation.io", Icons.Filled.Info) {
                 ExternalActions.openUri(context, CareRouteContent.WEBSITE.toUri())
@@ -159,28 +161,40 @@ fun SecurityScreen(onBack: () -> Unit) {
 fun AboutScreen(onBack: () -> Unit, onBook: () -> Unit) {
     val context = LocalContext.current
     Page("About", onBack = onBack) {
-        item { Heading(CareRouteContent.COMPANY_NAME) }
-        item { Body(CareRouteContent.TAGLINE) }
         item {
-            Body(
-                "We automatically route every patient, task and piece of data to the right place, at the right time, " +
+            HeroCard(
+                eyebrow = CareRouteContent.TAGLINE,
+                headline = CareRouteContent.COMPANY_NAME,
+                body = "We automatically route every patient, task and piece of data to the right place, at the right time, " +
                     "with no manual effort — so healthcare teams spend their time on care, not admin.",
             )
         }
-        item { Heading("A note from the founder") }
-        item { Text("${CareRouteContent.FOUNDER_NAME} · ${CareRouteContent.FOUNDER_TITLE}", style = MaterialTheme.typography.titleMedium) }
+        item { SectionHeader("Meet the founder") }
+        item { FounderPortrait() }
+        item {
+            Text(
+                "A note from the founder",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
         items(CareRouteContent.founderNote) { Body(it) }
         item {
-            Bullets(listOf("3 years in pharma & healthcare", "Ex-Medical Coder, Knack RCM", "Healthcare AI Educator"))
-        }
-        item {
-            NavRow("Saurabh on LinkedIn", null, Icons.Filled.Face) {
-                ExternalActions.openUri(context, CareRouteContent.LINKEDIN_FOUNDER.toUri())
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    Text("Background", style = MaterialTheme.typography.titleMedium)
+                    Bullets(listOf("3 years in pharma & healthcare", "Ex-Medical Coder, Knack RCM", "Healthcare AI Educator"))
+                }
             }
         }
         item {
-            NavRow("CareRoute on LinkedIn", null, Icons.Filled.Star) {
-                ExternalActions.openUri(context, CareRouteContent.LINKEDIN_COMPANY.toUri())
+            Column {
+                NavRow("Saurabh on LinkedIn", null, Icons.Filled.Face) {
+                    ExternalActions.openUri(context, CareRouteContent.LINKEDIN_FOUNDER.toUri())
+                }
+                NavRow("CareRoute on LinkedIn", null, Icons.Filled.Star) {
+                    ExternalActions.openUri(context, CareRouteContent.LINKEDIN_COMPANY.toUri())
+                }
             }
         }
         item { NoticeCard(title = CareRouteContent.FOUNDING_CLIENT_TITLE, text = CareRouteContent.FOUNDING_CLIENT_BODY) }

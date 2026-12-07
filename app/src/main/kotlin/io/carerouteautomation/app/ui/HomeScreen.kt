@@ -1,6 +1,5 @@
 package io.carerouteautomation.app.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,13 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -29,9 +26,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.carerouteautomation.app.R
 import io.carerouteautomation.app.core.domain.content.CareRouteContent
@@ -46,6 +42,8 @@ import io.carerouteautomation.app.core.ui.theme.CareRoute
 import io.carerouteautomation.app.core.ui.theme.CareRouteTheme
 import io.carerouteautomation.app.core.ui.theme.Spacing
 import io.carerouteautomation.app.ui.common.Body
+import io.carerouteautomation.app.ui.common.BrandWordmark
+import io.carerouteautomation.app.ui.common.FounderPortrait
 import io.carerouteautomation.app.ui.common.vector
 
 @Composable
@@ -68,7 +66,7 @@ fun HomeScreen(
                 contentPadding = PaddingValues(horizontal = Spacing.pageCompact, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.lg),
             ) {
-                item { BrandRow() }
+                item { BrandWordmark(Modifier.padding(top = Spacing.xs)) }
                 item {
                     HeroCard(
                         eyebrow = stringResource(R.string.home_eyebrow),
@@ -158,15 +156,6 @@ fun HomeScreen(
     }
 }
 
-/** The website logo and name, so the app reads as the same brand as carerouteautomation.io. */
-@Composable
-private fun BrandRow() {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-        Image(painterResource(R.drawable.ic_brand_logo), contentDescription = null, modifier = Modifier.size(36.dp))
-        Text("CareRoute Automation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    }
-}
-
 @Composable
 private fun BeforeAfterCard() {
     OutlinedCard {
@@ -185,24 +174,19 @@ private fun BeforeAfterCard() {
 
 @Composable
 private fun FounderCard(onOpenAbout: () -> Unit) {
-    OutlinedCard {
-        Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(56.dp)) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text("SD", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                }
-            }
-            Column(Modifier.weight(1f).padding(start = Spacing.md)) {
-                Text(CareRouteContent.FOUNDER_NAME, style = MaterialTheme.typography.titleMedium)
+    OutlinedCard(onClick = onOpenAbout) {
+        Column {
+            FounderPortrait(shape = RectangleShape)
+            Column(Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text("A note from the founder", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text(
-                    CareRouteContent.FOUNDER_TITLE,
+                    "3 years in pharma & healthcare · Ex-Medical Coder · Healthcare AI Educator",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text("3 years in pharma & healthcare · Ex-Medical Coder", style = MaterialTheme.typography.bodySmall)
+                Box(Modifier.padding(top = Spacing.xs)) { SecondaryButton("Meet the founder", onClick = onOpenAbout) }
             }
         }
-        Box(Modifier.padding(start = Spacing.md, bottom = Spacing.sm)) { SecondaryButton("About", onClick = onOpenAbout) }
     }
 }
 

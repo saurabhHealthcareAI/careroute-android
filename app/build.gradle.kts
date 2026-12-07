@@ -36,8 +36,8 @@ android {
         minSdk = 24
         // Google Play requires new apps to target API 36+ (checked Dec 2026).
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.3.1"
+        versionCode = 5
+        versionName = "0.3.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         // Public booking webhook (n8n). Not a secret: the server validates and rate-limits every request.
