@@ -1,5 +1,6 @@
 package io.carerouteautomation.app.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -66,6 +68,7 @@ fun HomeScreen(
                 contentPadding = PaddingValues(horizontal = Spacing.pageCompact, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.lg),
             ) {
+                item { BrandRow() }
                 item {
                     HeroCard(
                         eyebrow = stringResource(R.string.home_eyebrow),
@@ -152,6 +155,15 @@ fun HomeScreen(
                 item { Body(CareRouteContent.NO_MEDICAL_ADVICE, muted = true) }
             }
         }
+    }
+}
+
+/** The website logo and name, so the app reads as the same brand as carerouteautomation.io. */
+@Composable
+private fun BrandRow() {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Image(painterResource(R.drawable.ic_brand_logo), contentDescription = null, modifier = Modifier.size(36.dp))
+        Text("CareRoute Automation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     }
 }
 
