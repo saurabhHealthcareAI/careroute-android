@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared component strings. Hindi goes in values-hi/strings.xml later; no code changes needed. -->
+<resources>
+    <string name="core_ui_book_free_audit">Book Free Audit</string>
+    <string name="core_ui_loading">Loading</string>
+    <string name="core_ui_try_again">Try again</string>
+    <string name="core_ui_retry">Retry</string>
+    <string name="core_ui_error_title">Something went wrong</string>
+    <string name="core_ui_offline">You\'re offline. Showing saved content.</string>
+</resources>

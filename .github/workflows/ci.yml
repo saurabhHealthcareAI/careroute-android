@@ -1,0 +1,56 @@
+# Runs on every push and pull request: build, unit tests, screenshot checks and lint.
+# Free: GitHub-hosted runners (unlimited minutes on public repos, 2,000 min/month on private repos).
+# The signed release pipeline (APK + AAB on version tags) is added in Deliverable 7.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Also checks that gradle-wrapper.jar is an official Gradle release.
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Code style (ktlint)
+        run: ./gradlew ktlintCheck
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest :core:domain:test
+
+      - name: Screenshot tests
+        run: ./gradlew verifyRoborazziDebug
+
+      - name: Android Lint
+        run: ./gradlew :app:lintDebug
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug
+
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            **/build/reports/
+            **/build/outputs/roborazzi/
+          retention-days: 7

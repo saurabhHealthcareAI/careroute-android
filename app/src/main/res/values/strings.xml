@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CareRoute</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_services">Services</string>
+    <string name="nav_roi">ROI</string>
+    <string name="nav_ask">Ask</string>
+    <string name="nav_more">More</string>
+
+    <string name="home_eyebrow">Automate the admin. Elevate the care.</string>
+    <string name="home_headline">Less paperwork. More patient care.</string>
+    <string name="home_body">AI and workflow automation for clinics, hospitals, labs, pharmacies and billing teams.</string>
+    <string name="cta_book_audit">Book Free Automation Audit</string>
+    <string name="home_how_it_works">How it works</string>
+    <string name="step1_title">Discover</string>
+    <string name="step1_body">A free audit call to find the 2–3 best tasks to automate first.</string>
+    <string name="step2_title">Map the Route</string>
+    <string name="step2_body">We map how work flows today and how it will flow once automated.</string>
+    <string name="step3_title">Automate</string>
+    <string name="step3_body">We build, connect, test, and train your staff.</string>
+    <string name="step4_title">Optimize</string>
+    <string name="step4_body">We monitor results and add workflows over time.</string>
+    <string name="go_live_note">Your first workflow is typically live in 2–4 weeks (not guaranteed).</string>
+
+    <!-- Shown only in this early build, until each section ships in the next deliverable. -->
+    <string name="in_progress_title">Coming in the next update</string>
+    <string name="in_progress_body">This section is being built. In the meantime you can book your free audit on WhatsApp.</string>
+    <string name="whatsapp_us">Message us on WhatsApp</string>
+</resources>
